@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جوري ستايل - مفروشات السرير</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1e2321;
+      --muted: #606763;
+      --accent: #3b2632;
+      --border: #e3ddd4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.25rem; color: var(--accent); }
+    .hero {
+      padding: 36px 6%;
+      background: linear-gradient(135deg, #efe9df, #faf8f4);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: 1.9rem; color: var(--accent); margin-bottom: 10px; }
+    .hero p { color: var(--muted); margin-bottom: 18px; }
+    .hero img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .toolbar {
+      padding: 22px 6% 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      min-width: 220px;
+    }
+    .grid {
+      padding: 14px 6% 42px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: 0.8rem; color: var(--muted); }
+    .btn {
+      display: inline-block;
+      margin-top: auto;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 24px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .modal-content img { width: 100%; max-height: 72vh; object-fit: contain; background: #111; }
+    .modal-bar { padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .close-btn { background: #eee; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">جوري ستايل</div>
+    <a class="btn" style="margin-top:0;padding:8px 14px" href="https://wa.me/201012526379" target="_blank">واتساب: 01012526379</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>جوري ستايل لمفروشات السرير</h1>
+      <p>أطقم كرانيش ودانتيل، مفروشات مطرزة، وقطيفة شتوي بتشطيب مميز — الصالحية الجديدة، الشرقية.</p>
+      <a class="btn" href="#catalog">تصفح التشكيلة</a>
+    </div>
+    <img src="IMG-20261223-WA0011.jpg" alt="مفرش جوري ستايل بيج مطرز بدانتيل" />
+  </section>
+
+  <div class="toolbar" id="catalog">
+    <div class="filters" id="filters"></div>
+    <input class="search" id="searchInput" type="search" placeholder="ابحث باللون أو الخامة..." />
+  </div>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <div><strong>جوري ستايل</strong> — الصالحية الجديدة، الشرقية</div>
+    <div>للطلب والاستفسار: <a href="https://wa.me/201012526379" target="_blank" style="color:var(--accent);font-weight:700;">01012526379</a></div>
+  </footer>
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="معاينة الطقم" />
+      <div class="modal-bar">
+        <span id="modalTitle"></span>
+        <button class="close-btn" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHONE = "201012526379";
+    const items = [
+      { file: "IMG-20261223-WA0011.jpg", title: "مفرش بيج وذهبي مطرز بدانتيل", cat: "مطرز وقطيفة" },
+      { file: "IMG-20261223-WA0003.jpg", title: "طقم كرانيش قطيفة أخضر داكن ومشجر", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0004.jpg", title: "طقم دانتيل وفيونكات وردي هادئ", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0005.jpg", title: "طقم كرانيش قطيفة روز مشجر", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0006.jpg", title: "طقم كرانيش أزرق دانتيل وفيونكات", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0007.jpg", title: "طقم كرانيش أخضر زمردي مشجر", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0008.jpg", title: "طقم كرانيش بنفسجي دانتيل وفيونكات", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0014.jpg", title: "طقم كرانيش كحلي وأبيض مشجر بفيونكة", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0017.jpg", title: "طقم كرانيش ودانتيل أزرق ومشجر", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0035.jpg", title: "مفرش كرانيش وفيونكات عنابي", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0033.jpg", title: "طقم سريرين أصفر مشجر كرانيش", cat: "كرانيش ودانتيل" },
+      { file: "IMG-20261223-WA0036.jpg", title: "طقم مفرد كرانيش وردي مشجر", cat: "أطفال ومفرد" },
+      { file: "IMG-20261223-WA0034.jpg", title: "طقم سرير مفرد فيونكات حمراء", cat: "أطفال ومفرد" },
+      { file: "IMG-20261223-WA0031.jpg", title: "طقم كرانيش نجوم وهلال كحلي", cat: "أطفال ومفرد" },
+      { file: "IMG-20261223-WA0032.jpg", title: "مفرش نبيتي تطريز ذهبي", cat: "مطرز وقطيفة" },
+      { file: "IMG-20261223-WA0030.jpg", title: "طقم أحمر داكن تطريز ذهبي", cat: "مطرز وقطيفة" },
+      { file: "IMG-20261223-WA0009.jpg", title: "طقم مربعات قطيفة موف وأسود", cat: "مطرز وقطيفة" },
+      { file: "IMG-20261223-WA0012.jpg", title: "طقم مربعات قطيفة أخضر وبيج وأسود", cat: "مطرز وقطيفة" },
+      { file: "IMG-20261223-WA0013.jpg", title: "مفرش قطيفة عنابي دانتيل وفيونكات", cat: "مطرز وقطيفة" }
+    ];
+
+    const cats = ["الكل", "كرانيش ودانتيل", "مطرز وقطيفة", "أطفال ومفرد"];
+    let active = "الكل";
+    let query = "";
+
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "filter-btn" + (c === active ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { active = c; renderFilters(); renderGrid(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderGrid() {
+      const el = document.getElementById("grid");
+      const q = query.trim().toLowerCase();
+      const list = items.filter(i => {
+        const catOk = active === "الكل" || i.cat === active;
+        const searchOk = !q || i.title.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+      el.innerHTML = list.map(i => {
+        const msg = encodeURIComponent(`مرحباً جوري ستايل، أريد الاستفسار عن: ${i.title}`);
+        return `
+          <article class="card">
+            <img src="${i.file}" alt="${i.title}" onclick="openModal('${i.file}', '${i.title}')" />
+            <div class="card-body">
+              <div class="tag">${i.cat}</div>
+              <h3>${i.title}</h3>
+              <a class="btn" target="_blank" href="https://wa.me/${PHONE}?text=${msg}">اطلب عبر واتساب</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      query = e.target.value;
+      renderGrid();
+    });
+
+    function openModal(src, title) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modal").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
